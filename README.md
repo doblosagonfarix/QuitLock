@@ -21,6 +21,12 @@
 - macOS 13 Ventura or later
 - Xcode Command Line Tools (`xcode-select --install`)
 
+## Install with Homebrew
+
+```bash
+brew install --cask doblosagonfarix/tap/quitlock
+```
+
 ## Download
 
 Grab `QuitLock.zip` from the [latest release](https://github.com/doblosagonfarix/QuitLock/releases/latest), unzip it and move `QuitLock.app` to `/Applications`.
