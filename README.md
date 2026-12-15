@@ -21,7 +21,17 @@
 - macOS 13 Ventura or later
 - Xcode Command Line Tools (`xcode-select --install`)
 
-## Install
+## Download
+
+Grab `QuitLock.zip` from the [latest release](https://github.com/doblosagonfarix/QuitLock/releases/latest), unzip it and move `QuitLock.app` to `/Applications`.
+
+The app is not notarized, so macOS may block the first launch. Right-click the app and choose **Open**, or run:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/QuitLock.app
+```
+
+## Build from source
 
 ```bash
 git clone https://github.com/doblosagonfarix/QuitLock.git

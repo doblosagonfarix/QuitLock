@@ -22,7 +22,11 @@ done
 iconutil -c icns build/AppIcon.iconset -o "$APP/Contents/Resources/AppIcon.icns"
 
 echo "Compiling..."
-swiftc -O Sources/main.swift -o "$APP/Contents/MacOS/QuitLock" -framework Cocoa -framework ServiceManagement
+# Universal binary (Apple Silicon + Intel)
+for arch in arm64 x86_64; do
+  swiftc -O -target "$arch-apple-macos13.0" Sources/main.swift -o "build/QuitLock-$arch" -framework Cocoa -framework ServiceManagement
+done
+lipo -create build/QuitLock-arm64 build/QuitLock-x86_64 -output "$APP/Contents/MacOS/QuitLock"
 codesign --force --deep -s - "$APP" >/dev/null 2>&1 || true
 echo "Built $APP"
 

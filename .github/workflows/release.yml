@@ -1,0 +1,44 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build QuitLock.app
+        run: ./build.sh
+
+      - name: Package
+        run: ditto -c -k --keepParent build/QuitLock.app QuitLock.zip
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [[ "$TAG" != v* ]]; then TAG="v1.0.0"; fi
+          gh release create "$TAG" QuitLock.zip \
+            --title "QuitLock $TAG" \
+            --notes "First release of QuitLock 🔒
+
+          **Features**
+          - Menu bar only, no Dock icon
+          - One-click toggle to disable ⌘Q system-wide
+          - Auto-disable ⌘Q while a game runs fullscreen (Game Mode)
+          - Launch at Login
+
+          **Install**
+          1. Download \`QuitLock.zip\`, unzip, move \`QuitLock.app\` to /Applications.
+          2. The app isn't notarized: right-click → Open on first launch, or run \`xattr -dr com.apple.quarantine /Applications/QuitLock.app\`.
+          3. Grant Accessibility permission when asked.
+
+          Universal binary (Apple Silicon + Intel), macOS 13+."
