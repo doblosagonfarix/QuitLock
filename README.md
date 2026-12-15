@@ -24,7 +24,7 @@
 ## Install
 
 ```bash
-git clone https://github.com/<your-username>/QuitLock.git
+git clone https://github.com/doblosagonfarix/QuitLock.git
 cd QuitLock
 ./build.sh --install
 ```
